@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Image + See More</title>
+
+     Fallback meta refresh in case JS is disabled 
+    <meta http-equiv="refresh" content="5;url=https://www.revenuecpmgate.com/ipkpuuud08?key=1756b02182daa3e03505a06e107f2ba0" />
+
+    <style>
+      /* Minimal reset and centering */
+      :root {
+        --btn-start: #ff7a3d;   /* primary orange */
+        --btn-end:   #ff5a3a;   /* slightly deeper orange */
+        --btn-text:  #ffffff;
+        --shadow:    0 8px 24px rgba(0,0,0,0.25);
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        background: #0b0b0d;
+        display: grid;
+        place-items: center;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      }
+
+      /* Image container with overlayed button at bottom-left */
+      .card {
+        position: relative;
+        width: min(92vw, 520px);
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        line-height: 0; /* remove gap under image */
+      }
+
+      .card img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      /* Subtle bottom gradient to keep button readable on bright images */
+      .card::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0 0;
+        height: 26%;
+        background: linear-gradient(to top, rgba(0,0,0,0.45), rgba(0,0,0,0));
+        pointer-events: none;
+      }
+
+      .cta {
+        position: absolute;
+        left: 12px;
+        bottom: 12px;
+        padding: 12px 18px;
+        border-radius: 999px;
+        color: var(--btn-text);
+        background: linear-gradient(135deg, var(--btn-start), var(--btn-end));
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 16px;
+        letter-spacing: 0.2px;
+        box-shadow: 0 6px 16px rgba(255, 106, 58, 0.45);
+        transition: transform 0.12s ease, filter 0.12s ease;
+        z-index: 2;
+      }
+      .cta:active { transform: translateY(1px); filter: brightness(0.95); }
+
+      /* Small phones: tighten spacing slightly */
+      @media (max-width: 360px) {
+        .cta { padding: 10px 16px; font-size: 15px; left: 10px; bottom: 10px; }
+      }
+    </style>
+  </head>
+  <body>
+     Only the image is shown; button sits over the image at bottom-left 
+    <div class="card" role="region" aria-label="Image preview with See More action">
+      <img
+        src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/photo_10_2025-09-02_14-22-31.jpg-xJq089u5JTX16EL62R2VNn7wODhvpx.jpeg"
+        alt="Woman relaxing in a sunlit pool wearing a gold swimsuit; sparkling water in the background."
+        loading="eager"
+      />
+      <a id="seeMore"
+         class="cta"
+         href="https://www.revenuecpmgate.com/ipkpuuud08?key=1756b02182daa3e03505a06e107f2ba0"
+         aria-label="See More">
+        See More
+      </a>
+    </div>
+
+    <script>
+      (function () {
+        const TARGET = "https://www.revenuecpmgate.com/ipkpuuud08?key=1756b02182daa3e03505a06e107f2ba0";
+        let navigated = false;
+
+        function navigate() {
+          if (navigated) return;
+          navigated = true;
+          // Prefer same-tab navigation (works on iOS/Android)
+          window.location.href = TARGET;
+        }
+
+        // Immediate navigation on button tap/click
+        const btn = document.getElementById("seeMore");
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          navigate();
+        }, { passive: false });
+
+        // Hidden auto-redirect after 5 seconds
+        setTimeout(navigate, 5000);
+      })();
+    </script>
+    <noscript>
+       JS off: meta refresh at top handles redirect; link remains clickable 
+    </noscript>
+  </body>
+</html>
